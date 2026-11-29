@@ -17,7 +17,7 @@
 
  # tabelas do trabalho:
 
- *itens* (nome, id, data_catalogo, decada_origem, categoria)                                                
- *categorias* (nome, id)                  
- *retirados* (nome, id, data_catalogo, data_retirada)
+ *itens* (**id**, nome, data_catalogo, decada_origem, categoria)                                                
+ *categorias* (**id**, nome)                  
+ *retirados* (**id**, nome, data_catalogo, data_retirada)
   
