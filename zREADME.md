@@ -18,8 +18,10 @@
 
  # tabelas do trabalho:
 
- *itens* (**id**, nome, data_catalogo, decada_origem, categoria)                                                
+ *itens* (**id**, nome, data_catalogo, decada_origem, categoria, origem, depositante, id_categoria)       
+ *usuarios* (**id**, nome)                                                               
  *categorias* (**id**, nome)                  
  *retirados* (**id**, nome, data_catalogo, data_retirada)
+ 
   
   
