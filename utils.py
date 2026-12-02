@@ -18,3 +18,20 @@ def limpa_tela():
     else:
         subprocess.run(['clear'])
 
+def mostrar(colunas, linhas):
+    
+    if not linhas:
+        print("  Nenhum registro encontrado.")
+        return
+    
+    larguras = []
+
+    for i, nome in enumerate(colunas):
+        maior = max(len(str(linha[i])) for linha in linhas)
+        larguras.append(max(len(nome), maior))
+
+    print("  " + " | ".join(nome.ljust(l) for nome, l in zip(colunas, larguras)))
+    print("  " + "-+-".join("-" * l for l in larguras))
+
+    for linha in linhas:
+        print("  " + " | ".join(str(v).ljust(l) for v, l in zip(linha, larguras)))

@@ -1,5 +1,5 @@
 from datetime import date
-from utils import conectar
+from utils import conectar, mostrar
 
 def cadastrar_retirada(nome_item):
 
@@ -44,15 +44,12 @@ def listar_retiradas():
 
     resultados = cursor.fetchall()
 
-    if not resultados:
-        print("\n[LISTA VAZIA]")
+    linhas = [
+        (linha['id'], linha['nome'], linha['data_retirada'],
+         linha['data_catalogo'], linha['id_item'])
+        for linha in resultados
+    ]
 
-    else:
-        for linha in resultados:
-            print(f"\nID: {linha['id']} | nome: {linha['nome']} "
-                  f"| Data da retirada: {linha['data_retirada']} "
-                  f"| Data do catálogo: {linha['data_catalogo']}")
+    mostrar(["ID", "Nome", "Data da retirada", "Data do catálogo", "ID do item"], linhas)
 
     conn.close()
-
-    return True

@@ -1,4 +1,4 @@
-from utils import conectar
+from utils import conectar, mostrar
 
 def cadastrar_depositante(nome):
 
@@ -22,13 +22,8 @@ def listar_depositantes():
 
     resultados = cursor.fetchall()
 
-    if not resultados:
-        print("\n[LISTA VAZIA]")
+    linhas = [(linha['id'], linha['nome']) for linha in resultados]
 
-    else:
-        for linha in resultados:
-            print(f"\nID: {linha['id']} | nome: {linha['nome']}")
+    mostrar(["ID", "Nome"], linhas)
 
     conn.close()
-
-    return True
