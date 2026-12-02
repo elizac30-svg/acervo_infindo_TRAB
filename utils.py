@@ -35,3 +35,20 @@ def mostrar(colunas, linhas):
 
     for linha in linhas:
         print("  " + " | ".join(str(v).ljust(l) for v, l in zip(linha, larguras)))
+
+def ler_inteiro(mensagem):
+
+    while True:
+        texto = input(mensagem).strip()
+        if texto.isdigit():
+            return int(texto)
+        print("  Digite um número inteiro.")
+
+
+def ler_texto(mensagem):
+
+    while True:
+        texto = input(mensagem).strip()
+        if texto != "":
+            return texto
+        print("  Este campo não pode ficar vazio.")
