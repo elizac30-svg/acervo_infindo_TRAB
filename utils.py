@@ -5,8 +5,6 @@ def conectar():
     conn = sqlite3.connect("acervo_trab/zacervo.db")
     conn.row_factory = sqlite3.Row
 
-    cursor = conn.cursor()
-
     return conn
     
 

@@ -1,28 +1,39 @@
-#*itens* (**id**, nome, data_catalogo, decada_origem, categoria)                                                
-#*categorias* (**id**, nome)                  
-#*retirados* (**id**, nome, data_catalogo, data_retirada)
-
+# *depositantes* (**id**, nome)                                                               
+# *categorias* (**id**, nome)                  
+# *retiradas* (**id**, nome, data_retirada, data_catalogo, id_item)
+# *itens* (**id**, nome, data_catalogo, decada_origem, origem, depositante, id_categoria)       
+ 
 import sqlite3
 from utils import conectar
-conn = conectar
+conn = conectar()
 
 
-def tab_itens (id, nome, data_catalogo, decada_origem, categoria):
+def tab_depositantes ():
 
-    conn.execute("CREATE TABLE IF NOT EXISTS itens (id INTEGER PRIMARY KEY, nome NOT NULL)")
+    conn.execute("CREATE TABLE IF NOT EXISTS depositantes (id INTEGER PRIMARY KEY AUTOINCREMENT, " \
+    "nome TEXT NOT NULL)")
 
-def tab_categorias(id, nome):
+def tab_categorias():
 
-    conn.execute ("CREATE TABLE IF NOT EXISTS categorias (id INTEGER PRIMARY KEY, nome NOT NULL)")
+    conn.execute ("CREATE TABLE IF NOT EXISTS categorias (id INTEGER PRIMARY KEY AUTOINCREMENT, " \
+            "nome TEXT NOT NULL)")
 
-def tab_retirados(id, nome, data_catalogo, data_retirada):
+def tab_itens ():
 
-    conn.execute("CREATE TABLE IF NOT EXISTS retirados (id INTEGER PRIMARY KEY, nome NOT NULL)")
+    conn.execute("CREATE TABLE IF NOT EXISTS itens (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, "
+            "data_catalogo TEXT NOT NULL, decada_origem INTEGER, origem TEXT, depositante TEXT, " \
+            "id_categoria INTEGER, " \
+            "FOREIGN KEY (id_categoria) REFERENCES categorias(id))")
+    
+def tab_retiradas():
 
+    conn.execute("CREATE TABLE IF NOT EXISTS retiradas (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, " \
+            "data_catalogo TEXT NOT NULL, data_retirada TEXT NOT NULL, id_item INTEGER UNIQUE NOT NULL)")
 
 tab_itens()
 tab_categorias()
-tab_retirados()
+tab_retiradas()
+tab_depositantes()
 
 conn.commit()
 conn.close()

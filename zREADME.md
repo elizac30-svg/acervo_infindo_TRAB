@@ -11,17 +11,18 @@
  cadastros_listas >                    
  &nbsp;&nbsp;&nbsp;-dados_itens.py                   
  &nbsp;&nbsp;&nbsp;-dados_categorias.py           
- &nbsp;&nbsp;&nbsp;-dados_retiradas.py                                                        
+ &nbsp;&nbsp;&nbsp;-dados_retiradas.py    
+ &nbsp;&nbsp;&nbsp;-dados_depositantes.py                                                                
  -utils.py                              
  -bancos.py                                
  -main.py               
 
  # tabelas do trabalho:
-
- *itens* (**id**, nome, data_catalogo, decada_origem, categoria, origem, depositante, id_categoria)       
- *usuarios* (**id**, nome)                                                               
+     
+ *depositantes* (**id**, nome)                                                               
  *categorias* (**id**, nome)                  
- *retirados* (**id**, nome, data_catalogo, data_retirada)
+ *retiradas* (**id**, nome, data_retirada, data_catalogo, id_item)
+ *itens* (**id**, nome, data_catalogo, decada_origem, origem, depositante, id_categoria)  
  
   
   
