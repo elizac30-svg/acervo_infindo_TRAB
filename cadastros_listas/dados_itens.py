@@ -1,7 +1,5 @@
-from utils import conectar, mostrar
+from utils import conectar, mostrar, ler_texto, ler_inteiro
 from datetime import date
-
-# *itens* (**id**, nome, data_catalogo, decada_origem, id_categoria, id_depositante, procedencia)
 
 def cadastrar_item(nome, decada_origem, nome_categoria):
 
@@ -96,3 +94,10 @@ def listar_itens():
     )
 
     conn.close()
+
+def dados_item():
+    nome = ler_texto("Nome do item: ")
+    decada_origem = ler_inteiro("Década de origem: ")
+    nome_categoria = ler_texto("Nome da categoria: ")
+
+    return (nome, decada_origem, nome_categoria)

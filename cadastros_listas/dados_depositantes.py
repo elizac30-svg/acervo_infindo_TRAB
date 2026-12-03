@@ -1,4 +1,4 @@
-from utils import conectar, mostrar
+from utils import conectar, mostrar, ler_texto, ler_inteiro
 
 def cadastrar_depositante(nome):
 
@@ -27,3 +27,7 @@ def listar_depositantes():
     mostrar(["ID", "Nome"], linhas)
 
     conn.close()
+
+def dados_depositante():
+    nome = ler_texto("Nome do depositante: ")
+    return (nome,)

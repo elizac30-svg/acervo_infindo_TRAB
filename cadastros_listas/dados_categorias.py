@@ -1,4 +1,4 @@
-from utils import conectar, mostrar
+from utils import conectar, mostrar, ler_texto, ler_inteiro
 
 def cadastrar_categoria(nome):
 
@@ -26,3 +26,7 @@ def listar_categorias():
     mostrar(["ID", "Nome"], linhas)
 
     conn.close()
+
+def dados_categoria():
+    nome = ler_texto("Nome da categoria: ")
+    return (nome,)

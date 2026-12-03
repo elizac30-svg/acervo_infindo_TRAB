@@ -1,5 +1,5 @@
+from utils import conectar, mostrar, ler_texto, ler_inteiro
 from datetime import date
-from utils import conectar, mostrar
 
 def cadastrar_retirada(nome_item):
 
@@ -53,3 +53,7 @@ def listar_retiradas():
     mostrar(["ID", "Nome", "Data da retirada", "Data do catálogo", "ID do item"], linhas)
 
     conn.close()
+
+def dados_retirada():
+    nome_item = ler_texto("Nome do item: ")
+    return (nome_item,)
