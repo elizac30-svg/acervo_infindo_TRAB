@@ -8,7 +8,8 @@ def inserir_categorias():
         ("Livros",),
         ("Calangos",),
         ("Abajures",),
-        ("Chocolates",)
+        ("Chocolates",),
+        ("Itens Mágico",)
     ]
 
     conn.executemany(
@@ -31,7 +32,8 @@ def inserir_itens():
         ("Calango Vermelho", "2007-08-13", "2000", 2, None, "Depositante desconhecido"),
         ("Calagato", "0890-10-31", "890", 2, None, "Origem desconhecida"),
         ("Abajur com Base de Pato", "2017-12-04", "2010", 3, 3, "Identificado"),
-        ("Stikadinho", "2025-09-01", "2020", 4, None, "Origem desconhecida")
+        ("Stikadinho", "2025-09-01", "2020", 4, 4, "Identificado")
+        ("Snugstone", "2017-02-22", "2010", 5, 5, "Identificado")
     ]
 
     conn.executemany(
@@ -52,7 +54,8 @@ def inserir_depositantes():
         ("Ozzy Osbourne",),
         ("Gwayne Ó Doirnáin",),
         ("Simon",),
-        ("Pocoyo",)
+        ("Pocoyo",),
+        ("Olruggio",)
     ]
 
     conn.executemany(
