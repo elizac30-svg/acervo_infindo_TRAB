@@ -15,7 +15,7 @@ def cadastrar_item(nome, decada_origem, nome_categoria, descricao):
     if resultado is None:
             print("\n[Categoria não encontrada.]")
             conn.close()
-            return False
+            return False #a
 
     id_categoria = resultado['id']
 
