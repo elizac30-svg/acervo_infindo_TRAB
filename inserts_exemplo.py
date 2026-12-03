@@ -27,17 +27,17 @@ def inserir_itens():
     conn = conectar()
 
     itens = [
-        ("Noites Brancas", "1890-03-02", "1890", 1, 1, "Identificado"),
-        ("Carmilla", "1883-03-11", "1880", 1, 2, "Identificado"),
-        ("Calango Vermelho", "2007-08-13", "2000", 2, None, "Depositante desconhecido"),
-        ("Calagato", "0890-10-31", "890", 2, None, "Origem desconhecida"),
-        ("Abajur com Base de Pato", "2017-12-04", "2010", 3, 3, "Identificado"),
-        ("Stikadinho", "2025-09-01", "2020", 4, 4, "Identificado")
-        ("Snugstone", "2017-02-22", "2010", 5, 5, "Identificado")
+        ("Noites Brancas", "1890-03-02", "1890", 1, 1, "Identificado", None),
+        ("Carmilla", "1883-03-11", "1880", 1, 2, "Identificado", None),
+        ("Calango Vermelho", "2007-08-13", "2000", 2, None, "Depositante desconhecido", None),
+        ("Calagato", "0890-10-31", "890", 2, None, "Origem desconhecida", None),
+        ("Abajur com Base de Pato", "2017-12-04", "2010", 3, 3, "Identificado", None),
+        ("Stikadinho", "2025-09-01", "2020", 4, 4, "Identificado", None)
+        ("Snugstone", "2017-02-22", "2010", 5, 5, "Identificado", "")
     ]
 
     conn.executemany(
-        "INSERT INTO itens(nome, data_catalogo, decada_origem, id_categoria, id_depositante, procedencia) VALUES(?, ?, ?, ?, ?, ?)",
+        "INSERT INTO itens(nome, data_catalogo, decada_origem, id_categoria, id_depositante, procedencia, descricao) VALUES(?, ?, ?, ?, ?, ?)",
         itens
     )
 
