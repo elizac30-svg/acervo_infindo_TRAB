@@ -1,3 +1,4 @@
+import time
 from utils import conectar, mostrar, ler_texto
 from datetime import date
 
@@ -14,6 +15,8 @@ def cadastrar_retirada(nome_item):
     resultado = cursor.fetchone()
     if resultado is None:
         print("\n[Item não encontrado.]")
+        time.sleep(2)
+
         conn.close()
         return False
 

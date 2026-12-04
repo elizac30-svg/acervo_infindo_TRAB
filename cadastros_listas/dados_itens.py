@@ -1,3 +1,4 @@
+import time
 from utils import conectar, mostrar, ler_texto, ler_inteiro
 from datetime import date
 
@@ -14,6 +15,7 @@ def cadastrar_item(nome, decada_origem, nome_categoria):
     resultado = cursor.fetchone()
     if resultado is None:
             print("\n[Categoria não encontrada.]")
+            time.sleep(2)
             conn.close()
             return False
 
@@ -38,6 +40,7 @@ def cadastrar_item(nome, decada_origem, nome_categoria):
 
         if resultado is None:
             print("\n[Depositante não encontrado.]")
+            time.sleep(2)
             conn.close()
             return False
 
@@ -54,6 +57,7 @@ def cadastrar_item(nome, decada_origem, nome_categoria):
 
     else:
         print("\n[Opção inválida.]")
+        time.sleep(2)
         conn.close()
         return False
 
