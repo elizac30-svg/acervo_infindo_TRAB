@@ -6,7 +6,6 @@ def cadastrar_retirada(nome_item):
     conn = conectar()
     cursor = conn.cursor()
 
-
     data_retirada = date.today().isoformat()
 
     cursor.execute("SELECT id, nome, data_catalogo FROM itens WHERE nome = ?",

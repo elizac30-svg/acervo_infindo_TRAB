@@ -2,7 +2,7 @@ def conectar():
 
     import sqlite3
 
-    conn = sqlite3.connect("acervo_trab/zacervo.db")
+    conn = sqlite3.connect("acervo_infindo_TRAB/zacervo.db")
     conn.row_factory = sqlite3.Row
 
     return conn
