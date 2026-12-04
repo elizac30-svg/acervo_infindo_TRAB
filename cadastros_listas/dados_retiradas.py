@@ -9,7 +9,7 @@ def cadastrar_retirada(nome_item):
 
     data_retirada = date.today().isoformat()
 
-    cursor.execute("SELECT id, nome, data_catalogo FROM itens WHERE nome = ?",
+    cursor.execute("SELECT id, nome, data_catalogo FROM itens WHERE nome = ? COLLATE NOCASE",
     (nome_item,))
 
     resultado = cursor.fetchone()

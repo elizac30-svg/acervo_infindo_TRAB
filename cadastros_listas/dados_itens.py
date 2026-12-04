@@ -9,7 +9,7 @@ def cadastrar_item(nome, decada_origem, nome_categoria):
 
     data_catalogo = date.today().isoformat()
 
-    cursor.execute("SELECT id, nome FROM categorias WHERE nome = ?",
+    cursor.execute("SELECT id, nome FROM categorias WHERE nome = ? COLLATE NOCASE",
     (nome_categoria,))
 
     resultado = cursor.fetchone()
