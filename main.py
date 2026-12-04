@@ -61,13 +61,15 @@ def menu():
         elif opcao == '2':
             while True:
                 limpa_tela()
-        
+
+                print("---------------------------------------")
                 print("\n---MENU DOS CADASTROS---")
                 print("[1] - Cadastrar Categorias.")
                 print("[2] - Cadastrar Depositantes.")
                 print("[3] - Cadastrar Itens.")
                 print("[4] - Cadastrar Retiradas.")
                 print("[5] - Voltar para o Menu Inicial.")
+                print("---------------------------------------")
         
                 opcao_2 = input("Digite a opção desejada: ")
         

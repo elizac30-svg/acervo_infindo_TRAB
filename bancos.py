@@ -1,9 +1,3 @@
-# *depositantes* (**id**, nome)                                                               
-# *categorias* (**id**, nome)                  
-# *retiradas* (**id**, nome, data_retirada, data_catalogo, id_item)
-# *itens* (**id**, nome, data_catalogo, decada_origem, origem, depositante, id_categoria)       
- 
-import sqlite3
 from utils import conectar
 conn = conectar()
 

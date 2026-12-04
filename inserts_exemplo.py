@@ -84,3 +84,8 @@ def inserir_retiradas():
 
     conn.commit()
     conn.close()
+
+inserir_categorias()
+inserir_depositantes()
+inserir_itens()
+inserir_retiradas()
