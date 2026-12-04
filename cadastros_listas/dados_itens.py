@@ -33,7 +33,7 @@ def cadastrar_item(nome, decada_origem, nome_categoria):
 
         nome_depositante = input("\nNome do depositante: ")
 
-        cursor.execute("SELECT id FROM depositantes WHERE nome = ?",
+        cursor.execute("SELECT id FROM depositantes WHERE nome = ? COLLATE NOCASE",
         (nome_depositante,))
 
         resultado = cursor.fetchone()
