@@ -15,11 +15,11 @@ def tab_categorias():
 def tab_itens ():
 
     conn.execute("CREATE TABLE IF NOT EXISTS itens (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, "
-            "data_catalogo TEXT NOT NULL, decada_origem INTEGER, descricao TEXT, " \
+            "data_catalogo TEXT NOT NULL, decada_origem INTEGER, " \
             "id_categoria INTEGER, id_depositante INTEGER, procedencia TEXT," \
             "FOREIGN KEY (id_depositante) REFERENCES depositantes(id), "
             "FOREIGN KEY (id_categoria) REFERENCES categorias(id))")
-    
+
 def tab_retiradas():
 
     conn.execute("CREATE TABLE IF NOT EXISTS retiradas (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, " \
