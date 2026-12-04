@@ -5,28 +5,39 @@ from cadastros_listas.dados_depositantes import cadastrar_depositante, listar_de
 from cadastros_listas.dados_itens import cadastrar_item, listar_itens, dados_item
 from cadastros_listas.dados_retiradas import cadastrar_retirada, listar_retiradas, dados_retirada
 
+def cabecalho(titulo, subtitulo=None):
+    print("\n" + "=" * 45)
+    print(f"{titulo:^45}")
+
+    if subtitulo:
+        print(f"{subtitulo:^45}")
+
+    print("=" * 45)
+
 def menu():
 
     while (True):
         limpa_tela()
 
-        print("\n---MENU---")
-        print("\n[1] - Opções de listas.")
-        print("[2] - Opções de cadastro.")
+        cabecalho("✧ ACERVO INFINDO ✧", "Bem-vindo ao menu de opções!")
+        print("[1] - Consultar Registros.")
+        print("[2] - Cadastrar Aquisições.")
         print("[3] - Sair.")
+        print("" + "=" * 45)
 
         opcao = input("O que você deseja fazer? ")
 
         if opcao == '1':
             while True:
                 limpa_tela()
-                
-                print("\n--MENU DAS LISTAS--")
+
+                cabecalho("♤ CATÁLOGO DO ACERVO ♤", "Registros Arquivados")
                 print("[1] - Listar Categorias.")
                 print("[2] - Listar Depositantes.")
                 print("[3] - Listar Itens.")
                 print("[4] - Listar Retiradas.")
                 print("[5] - Voltar para o Menu Inicial.")
+                print("" + "=" * 45)
 
                 opcao_l = input("Digite a opção desejada: ")
 
@@ -62,14 +73,13 @@ def menu():
             while True:
                 limpa_tela()
 
-                print("---------------------------------------")
-                print("\n---MENU DOS CADASTROS---")
+                cabecalho("♧ NOVO REGISTRO ♧", "Adicionar Informações ao Acervo")
                 print("[1] - Cadastrar Categorias.")
                 print("[2] - Cadastrar Depositantes.")
                 print("[3] - Cadastrar Itens.")
                 print("[4] - Cadastrar Retiradas.")
                 print("[5] - Voltar para o Menu Inicial.")
-                print("---------------------------------------")
+                print("" + "=" * 45)
         
                 opcao_2 = input("Digite a opção desejada: ")
         
