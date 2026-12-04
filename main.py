@@ -31,21 +31,56 @@ def menu():
                 opcao_l = input("Digite a opção desejada: ")
 
                 if opcao_l == '1':
-                    dados = dados_item()
-                    cadastrar_categoria(*dados)
+                    listar_categorias()
+
                 elif opcao_l == '2': 
-                    dados = dados_item()
-                    cadastrar_depositante(*dados)
+                    listar_depositantes()
+
                 elif opcao_l == '3':
-                    dados = dados_item()
-                    cadastrar_item(*dados)
+                    listar_itens()
+
                 elif opcao_l == '4':
-                    dados = dados_item()
-                    cadastrar_retirada(*dados)
+                    listar_retiradas()
+
                 elif opcao_l == '5':
                     break
-                else: 
-                    print("\n[Opção Inválida]")
 
                 
+        elif opcao == '2':
+            while True:
+        
+                print("\n---MENU DOS CADASTROS---")
+                print("[1] - Cadastrar Categorias.")
+                print("[2] - Cadastrar Depositantes.")
+                print("[3] - Cadastrar Itens.")
+                print("[4] - Cadastrar Retiradas.")
+                print("[5] - Voltar para o Menu Inicial.")
+        
+                opcao_2 = input("Digite a opção desejada: ")
+        
+                if opcao_2 == '1':
+                    dados = dados_categoria()
+                    cadastrar_categoria(*dados)
 
+                elif opcao_2 == '2':
+                    dados = dados_depositante()
+                    cadastrar_depositante(*dados)
+
+                elif opcao_2 == '3':
+                    dados = dados_item()
+                    cadastrar_item(*dados)
+
+                elif opcao_2 == '4':
+                    dados = dados_retirada()
+                    cadastrar_retirada(*dados)
+
+                elif opcao_2 == '5':
+                    break
+
+        elif opcao == "3":
+                break
+
+        else:
+            print("\n[Opção Inválida]")
+
+menu ()
