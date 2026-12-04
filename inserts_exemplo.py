@@ -32,12 +32,12 @@ def inserir_itens():
         ("Calango Vermelho", "2007-08-13", "2000", 2, None, "Depositante desconhecido", None),
         ("Calagato", "0890-10-31", "890", 2, None, "Origem desconhecida", None),
         ("Abajur com Base de Pato", "2017-12-04", "2010", 3, 3, "Identificado", None),
-        ("Stikadinho", "2025-09-01", "2020", 4, 4, "Identificado", None)
-        ("Snugstone", "2017-02-22", "2010", 5, 5, "Identificado", "")
+        ("Stikadinho", "2025-09-01", "2020", 4, 4, "Identificado", None),
+        ("Snugstone", "2017-02-22", "2010", 5, 5, "Identificado", "A Snugstone( em tradução livre 'Rocha confortante' ) é feita de algum tipo de mineral, cortado em pedaços lisos planos, com um glifo desenhado em sua superfície. Esse glifo permite a rocha de produzir um breve calorzinho confortante, sem a necessidade de uma chama acesa. \nSobre o uso do objeto:\n-Use a Snugstone para ter uma boa noite de sono, ela ajuda você a ter um sono mais revigorante por causa de sua calorosidade suave e confortável")
     ]
 
     conn.executemany(
-        "INSERT INTO itens(nome, data_catalogo, decada_origem, id_categoria, id_depositante, procedencia, descricao) VALUES(?, ?, ?, ?, ?, ?)",
+        "INSERT INTO itens(nome, data_catalogo, decada_origem, id_categoria, id_depositante, procedencia, descricao) VALUES(?, ?, ?, ?, ?, ?, ?)",
         itens
     )
 

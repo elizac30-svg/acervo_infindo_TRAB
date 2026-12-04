@@ -72,9 +72,10 @@ def listar_itens():
     cursor = conn.cursor()
 
     cursor.execute("""
-        SELECT itens.id, itens.nome, itens.data_catalogo, itens.descricao, 
-               itens.decada_origem, categorias.nome AS categoria,
-               COALESCE(depositantes.nome, itens.procedencia) AS depositante
+        SELECT itens.id, itens.nome, itens.data_catalogo, itens.decada_origem,
+               categorias.nome AS categoria,
+               COALESCE(depositantes.nome, itens.procedencia) AS depositante,
+               itens.descricao
         FROM itens
         INNER JOIN categorias ON itens.id_categoria = categorias.id
         LEFT JOIN depositantes ON itens.id_depositante = depositantes.id
@@ -97,6 +98,6 @@ def dados_item():
     nome = ler_texto("Nome do item: ")
     decada_origem = ler_inteiro("Década de origem: ")
     nome_categoria = ler_texto("Nome da categoria: ")
-    descricao = input("Descrição(Opcional): ")
+    descricao = input("Descrição (Opcional): ").strip()
 
     return (nome, decada_origem, nome_categoria, descricao)

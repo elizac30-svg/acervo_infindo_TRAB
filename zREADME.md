@@ -14,7 +14,8 @@
  &nbsp;&nbsp;&nbsp;-dados_retiradas.py    
  &nbsp;&nbsp;&nbsp;-dados_depositantes.py                                                                
  -utils.py                              
- -bancos.py                                
+ -bancos.py 
+ -inserts_exemplo.py                               
  -main.py               
 
  # tabelas do trabalho:
@@ -22,7 +23,7 @@
  *depositantes* (**id**, nome)                                                               
  *categorias* (**id**, nome)                  
  *retiradas* (**id**, nome, data_retirada, data_catalogo, id_item)
- *itens* (**id**, nome, data_catalogo, decada_origem, procedencia, id_depositante, id_categoria)  
+ *itens* (**id**, nome, data_catalogo, decada_origem, procedencia, descricao, id_depositante, id_categoria)  
  
   
   

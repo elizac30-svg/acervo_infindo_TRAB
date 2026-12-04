@@ -1,4 +1,4 @@
-from utils import conectar, mostrar, ler_texto, ler_inteiro
+from utils import conectar, mostrar, ler_texto
 
 def cadastrar_depositante(nome):
 

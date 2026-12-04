@@ -1,4 +1,4 @@
-from utils import conectar, mostrar, ler_texto, ler_inteiro
+from utils import conectar, mostrar, ler_texto
 from datetime import date
 
 def cadastrar_retirada(nome_item):
@@ -11,17 +11,18 @@ def cadastrar_retirada(nome_item):
 
     cursor.execute("SELECT id, nome, data_catalogo FROM itens WHERE nome = ?",
     (nome_item,))
-    
+
     resultado = cursor.fetchone()
     if resultado is None:
-            print("\n[Item não encontrado.]")
-            conn.close()
-            return False
+        print("\n[Item não encontrado.]")
+        conn.close()
+        return False
+
     id_item = resultado['id']
-    
+
     nome = resultado['nome']
     data_catalogo = resultado['data_catalogo']
-    
+
 
     conn.execute("INSERT INTO retiradas(data_retirada, id_item, nome, data_catalogo)"
                  "VALUES (?, ?, ?, ?) ", 
