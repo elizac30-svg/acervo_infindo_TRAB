@@ -61,13 +61,20 @@ def cadastrar_item(nome, decada_origem, nome_categoria):
         conn.close()
         return False
 
-    conn.execute("INSERT INTO itens(nome, data_catalogo, decada_origem, id_categoria, id_depositante, procedencia) VALUES(?, ?, ?, ?, ?, ?)",
-                 (nome, data_catalogo, decada_origem, id_categoria, id_depositante, procedencia))
+    try:
+        conn.execute("INSERT INTO itens(nome, data_catalogo, decada_origem, id_categoria, id_depositante, procedencia) VALUES(?, ?, ?, ?, ?, ?)",
+                     (nome, data_catalogo, decada_origem, id_categoria, id_depositante, procedencia))
 
-    conn.commit()
-    conn.close()
+        conn.commit()
+        return True
 
-    return True
+    except Exception:
+        conn.rollback()
+        print("\n[Erro ao cadastrar item.]")
+        return False
+
+    finally:
+        conn.close()
 
 
 def listar_itens():
@@ -82,6 +89,7 @@ def listar_itens():
         FROM itens
         INNER JOIN categorias ON itens.id_categoria = categorias.id
         LEFT JOIN depositantes ON itens.id_depositante = depositantes.id
+        ORDER BY itens.nome COLLATE NOCASE
     """)
 
     resultados = cursor.fetchall()

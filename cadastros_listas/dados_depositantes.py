@@ -4,13 +4,20 @@ def cadastrar_depositante(nome):
 
     conn = conectar ()
 
-    conn.execute("INSERT INTO depositantes(nome) VALUES(?)",
-                 (nome,))
+    try:
+        conn.execute("INSERT INTO depositantes(nome) VALUES(?)",
+                     (nome,))
 
-    conn.commit()
-    conn.close()
+        conn.commit()
+        return True
 
-    return True
+    except Exception:
+        conn.rollback()
+        print("\n[Erro ao cadastrar depositante.]")
+        return False
+
+    finally:
+        conn.close()
 
 
 def listar_depositantes():
@@ -18,7 +25,7 @@ def listar_depositantes():
     conn = conectar ()
     cursor = conn.cursor()
 
-    cursor.execute("SELECT * FROM depositantes")
+    cursor.execute("SELECT * FROM depositantes ORDER BY nome COLLATE NOCASE")
 
     resultados = cursor.fetchall()
 

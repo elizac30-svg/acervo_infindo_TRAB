@@ -4,20 +4,28 @@ def cadastrar_categoria(nome):
 
     conn = conectar()
 
-    conn.execute("INSERT INTO categorias(nome) VALUES(?)",
-                 (nome,))
+    try:
+        conn.execute("INSERT INTO categorias(nome) VALUES(?)",
+                     (nome,))
 
-    conn.commit()
-    conn.close()
+        conn.commit()
+        return True
 
-    return True
+    except Exception:
+        conn.rollback()
+        print("\n[Erro ao cadastrar categoria.]")
+        return False
+
+    finally:
+        conn.close()
+
 
 def listar_categorias():
 
     conn = conectar ()
     cursor = conn.cursor()
 
-    cursor.execute("SELECT * FROM categorias")
+    cursor.execute("SELECT * FROM categorias ORDER BY nome COLLATE NOCASE")
 
     resultados = cursor.fetchall()
 

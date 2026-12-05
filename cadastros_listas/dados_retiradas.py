@@ -26,14 +26,21 @@ def cadastrar_retirada(nome_item):
     data_catalogo = resultado['data_catalogo']
 
 
-    conn.execute("INSERT INTO retiradas(data_retirada, id_item, nome, data_catalogo)"
-                 "VALUES (?, ?, ?, ?) ", 
+    try:
+        conn.execute("INSERT INTO retiradas(data_retirada, id_item, nome, data_catalogo) VALUES (?, ?, ?, ?)",
                  (data_retirada, id_item, nome, data_catalogo))
 
-    cursor.execute("DELETE FROM itens WHERE id = ?", (id_item,))
+        cursor.execute("DELETE FROM itens WHERE id = ?", (id_item,))
 
-    conn.commit()
-    conn.close()
+        conn.commit()
+
+    except Exception:
+        conn.rollback()
+        print("\n[Erro ao realizar retirada.]")
+        return False
+
+    finally:
+        conn.close()
 
     return True
 
@@ -43,7 +50,8 @@ def listar_retiradas():
     conn = conectar ()
     cursor = conn.cursor()
 
-    cursor.execute("SELECT * FROM retiradas")
+    cursor.execute("""SELECT * FROM retiradas
+                   ORDER BY nome COLLATE NOCASE""")
 
     resultados = cursor.fetchall()
 
