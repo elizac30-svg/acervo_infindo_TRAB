@@ -1,4 +1,5 @@
 import time
+import questionary
 from utils import limpa_tela
 from cadastros_listas.dados_categorias import cadastrar_categoria, listar_categorias, dados_categoria
 from cadastros_listas.dados_depositantes import cadastrar_depositante, listar_depositantes, dados_depositante
@@ -20,105 +21,104 @@ def menu():
         limpa_tela()
 
         cabecalho("✧ ACERVO INFINDO ✧", "Bem-vindo ao menu de opções!")
-        print("[1] - Consultar Registros.")
-        print("[2] - Cadastrar Aquisições.")
-        print("[3] - Sair.")
-        print("" + "=" * 45)
 
-        opcao = input("O que você deseja fazer? ")
+        opcao = questionary.select(
+            "O que você deseja fazer?",
 
-        if opcao == '1':
+            choices=["Consultar Registros.",
+                     "Cadastrar Aquisições.",
+                     "Sair."], 
+
+                qmark="",
+                instruction=" ").ask()
+
+        if opcao == "Consultar Registros.":
             while True:
                 limpa_tela()
 
                 cabecalho("♤ CATÁLOGO DO ACERVO ♤", "Registros Arquivados")
-                print("[1] - Listar Categorias.")
-                print("[2] - Listar Depositantes.")
-                print("[3] - Listar Itens.")
-                print("[4] - Listar Retiradas.")
-                print("[5] - Voltar para o Menu Inicial.")
-                print("" + "=" * 45)
 
-                opcao_l = input("Digite a opção desejada: ")
+                opcao_l = questionary.select(
+                    "O que você deseja consultar?",
 
-                if opcao_l == '1':
+                    choices=["Listar Categorias.",
+                             "Listar Depositantes.",
+                             "Listar Itens.",
+                             "Listar Retiradas.",
+                             "Voltar para o Menu Inicial."],
+               
+                        qmark="",
+                        instruction=" ").ask()
+
+                if opcao_l == "Listar Categorias.":
                     limpa_tela()
                     listar_categorias()
                     input("\nPressione ENTER para continuar.")
 
-                elif opcao_l == '2':
+                elif opcao_l == "Listar Depositantes.":
                     limpa_tela()
                     listar_depositantes()
                     input("\nPressione ENTER para continuar.")
 
-                elif opcao_l == '3':
+                elif opcao_l == "Listar Itens.":
                     limpa_tela()
                     listar_itens()
                     input("\nPressione ENTER para continuar.")
 
-                elif opcao_l == '4':
+                elif opcao_l == "Listar Retiradas.":
                     limpa_tela()
                     listar_retiradas()
                     input("\nPressione ENTER para continuar.")
 
-                elif opcao_l == '5':
+                elif opcao_l == "Voltar para o Menu Inicial.":
                     break
 
-                else:
-                    print("[Opção Inválida]")
-                    time.sleep(2)
-
-                
-        elif opcao == '2':
+        elif opcao == "Cadastrar Aquisições.":
             while True:
                 limpa_tela()
 
                 cabecalho("♧ NOVO REGISTRO ♧", "Adicionar Informações ao Acervo")
-                print("[1] - Cadastrar Categorias.")
-                print("[2] - Cadastrar Depositantes.")
-                print("[3] - Cadastrar Itens.")
-                print("[4] - Cadastrar Retiradas.")
-                print("[5] - Voltar para o Menu Inicial.")
-                print("" + "=" * 45)
-        
-                opcao_2 = input("Digite a opção desejada: ")
-        
-                if opcao_2 == '1':
+
+                opcao_2 = questionary.select(
+                    "O que você deseja cadastrar?",
+                    
+                    choices=["Cadastrar Categorias.",
+                             "Cadastrar Depositantes.",
+                             "Cadastrar Itens.",
+                             "Cadastrar Retiradas.",
+                             "Voltar para o Menu Inicial."],
+                             
+                        qmark="",
+                        instruction=" ").ask()
+
+                if opcao_2 == "Cadastrar Categorias.":
                     dados = dados_categoria()
                     if cadastrar_categoria(*dados):
                         print("\n[Categoria cadastrada com sucesso!]")
                         time.sleep(2)
 
-                elif opcao_2 == '2':
+                elif opcao_2 == "Cadastrar Depositantes.":
                     dados = dados_depositante()
                     if cadastrar_depositante(*dados):
                         print("\n[Depositante cadastrado com sucesso!]")
                         time.sleep(2)
 
-                elif opcao_2 == '3':
+                elif opcao_2 == "Cadastrar Itens.":
                     dados = dados_item()
                     if cadastrar_item(*dados):
                         print("\n[Item cadastrado com sucesso!]")
                         time.sleep(2)
 
-                elif opcao_2 == '4':
+                elif opcao_2 == "Cadastrar Retiradas.":
                     dados = dados_retirada()
                     if cadastrar_retirada(*dados):
                         print("\n[Retirada cadastrada com sucesso!]")
                         time.sleep(2)
 
-                elif opcao_2 == '5':
+                elif opcao_2 == "Voltar para o Menu Inicial.":
                     break
 
-                else:
-                    print("[Opção Inválida]")
-                    time.sleep(2)
+        elif opcao == "Sair.":
+            break
 
-        elif opcao == "3":
-                break
-
-        else:
-            print("\n[Opção Inválida]")
-            time.sleep(2)
-
-menu ()
+menu()

@@ -25,6 +25,7 @@ def tab_retiradas():
     conn.execute("CREATE TABLE IF NOT EXISTS retiradas (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, " \
             "data_catalogo TEXT NOT NULL, data_retirada TEXT NOT NULL, id_item INTEGER UNIQUE NOT NULL)")
 
+
 tab_itens()
 tab_categorias()
 tab_retiradas()
