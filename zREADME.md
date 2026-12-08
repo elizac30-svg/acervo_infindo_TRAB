@@ -24,6 +24,3 @@
  *categorias* (**id**, nome)                  
  *retiradas* (**id**, nome, data_retirada, data_catalogo, id_item)
  *itens* (**id**, nome, data_catalogo, decada_origem, procedencia, id_depositante, id_categoria) 
-
-
- 
